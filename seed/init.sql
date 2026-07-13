@@ -1,17 +1,44 @@
 CREATE TABLE IF NOT EXISTS customers (
- id SERIAL PRIMARY KEY, name VARCHAR(200) UNIQUE NOT NULL, industry VARCHAR(120) NOT NULL,
- tier VARCHAR(30) NOT NULL, account_owner VARCHAR(120) NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(150) UNIQUE NOT NULL,
+    industry VARCHAR(100) NOT NULL,
+    tier VARCHAR(30) NOT NULL,
+    account_owner VARCHAR(120) NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS issues (
- id SERIAL PRIMARY KEY, customer_id INT NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
- title VARCHAR(250) NOT NULL, description TEXT NOT NULL, status VARCHAR(30) NOT NULL,
- priority VARCHAR(30) NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW(), updated_at TIMESTAMPTZ DEFAULT NOW());
+    id SERIAL PRIMARY KEY,
+    customer_id INT NOT NULL
+        REFERENCES customers(id)
+        ON DELETE CASCADE,
+    title VARCHAR(250) NOT NULL,
+    description TEXT NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    priority VARCHAR(30) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS issue_updates (
- id SERIAL PRIMARY KEY, issue_id INT NOT NULL REFERENCES issues(id) ON DELETE CASCADE,
- updated_by VARCHAR(120) NOT NULL, comment TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());
+    id SERIAL PRIMARY KEY,
+    issue_id INT NOT NULL
+        REFERENCES issues(id)
+        ON DELETE CASCADE,
+    updated_by VARCHAR(120) NOT NULL,
+    comment TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
 CREATE TABLE IF NOT EXISTS next_actions (
- id SERIAL PRIMARY KEY, issue_id INT NOT NULL REFERENCES issues(id) ON DELETE CASCADE,
- action TEXT NOT NULL, owner VARCHAR(120) NOT NULL, status VARCHAR(30) DEFAULT 'proposed',
- created_by VARCHAR(120) NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());
+    id SERIAL PRIMARY KEY,
+    issue_id INT NOT NULL
+        REFERENCES issues(id)
+        ON DELETE CASCADE,
+    action TEXT NOT NULL,
+    owner VARCHAR(120),
+    status VARCHAR(30) DEFAULT 'pending',
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
 
 
 

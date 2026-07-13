@@ -11,3 +11,6 @@ services:
       timeout: 5s
       retries: 20
     ports: ["5433:5432"]
+
+volumes:
+  app_db:

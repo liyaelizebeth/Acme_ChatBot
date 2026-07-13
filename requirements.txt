@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+pydantic
+pydantic-settings
+python-dotenv
+httpx
+streamlit
+redis
+python-jose[cryptography]
+langgraph
+langchain-openai
+openai
+mcp
+pytest
