@@ -1,0 +1,55 @@
+{
+  "passed": 4,
+  "total": 4,
+  "pass_rate": 1.0,
+  "results": [
+    {
+      "name": "list customers",
+      "query": "Show all customer names",
+      "passed": true,
+      "tool_passed": true,
+      "content_passed": true,
+      "expected_tool": "list_all_customers",
+      "tools_used": [
+        "list_all_customers"
+      ],
+      "answer": "The customer names are: Client X, Globex Ltd, and Initech."
+    },
+    {
+      "name": "customer profile",
+      "query": "Show the profile for Globex Ltd",
+      "passed": true,
+      "tool_passed": true,
+      "content_passed": true,
+      "expected_tool": "customer_profile",
+      "tools_used": [
+        "customer_profile"
+      ],
+      "answer": "Globex Ltd is a Silver tier customer in the Manufacturing industry. The account owner is Daniel Fields."
+    },
+    {
+      "name": "open issues",
+      "query": "What open issues does Client X have?",
+      "passed": true,
+      "tool_passed": true,
+      "content_passed": true,
+      "expected_tool": "customer_open_issues",
+      "tools_used": [
+        "customer_open_issues"
+      ],
+      "answer": "Client X has two open issues:\n1. \"API timeout in production\" - Status: open, Priority: critical\n2. \"Incorrect monthly invoice\" - Status: open, Priority: high"
+    },
+    {
+      "name": "customer escalation skill",
+      "query": "Should Client X be escalated? Give me an escalation summary.",
+      "passed": true,
+      "tool_passed": true,
+      "content_passed": true,
+      "expected_tool": "customer_escalation",
+      "tools_used": [
+        "customer_escalation"
+      ],
+      "answer": "Client X should be escalated. They have 2 open urgent issues: \"API timeout in production\" (critical priority) and \"Incorrect monthly invoice\" (high priority). The recommendation is to escalate these urgent issues to the account owner and support leadership."
+    }
+  ]
+}

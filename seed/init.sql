@@ -40,6 +40,43 @@ CREATE TABLE IF NOT EXISTS next_actions (
     created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS next_actions (
+    id SERIAL PRIMARY KEY,
+
+    issue_id INT NOT NULL
+        REFERENCES issues(id)
+        ON DELETE CASCADE,
+
+    action TEXT NOT NULL,
+    owner VARCHAR(120),
+    status VARCHAR(30) NOT NULL
+        DEFAULT 'pending',
+
+    created_by VARCHAR(120) NOT NULL,
+
+    created_at TIMESTAMPTZ
+        DEFAULT NOW(),
+
+    updated_at TIMESTAMPTZ
+        DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS audit_events (
+    id SERIAL PRIMARY KEY,
+    request_id VARCHAR(64),
+    username VARCHAR(120) NOT NULL,
+    roles TEXT[] NOT NULL DEFAULT '{}',
+    action VARCHAR(120) NOT NULL,
+    resource_type VARCHAR(80) NOT NULL,
+    resource_identifier VARCHAR(250),
+    conversation_id VARCHAR(120),
+    tool_name VARCHAR(120),
+    success BOOLEAN NOT NULL,
+    duration_ms NUMERIC(12, 2),
+    error_message TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 
 
 

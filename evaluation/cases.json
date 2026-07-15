@@ -1,0 +1,39 @@
+[
+  {
+    "name": "list customers",
+    "query": "Show all customer names",
+    "role": "sales_user",
+    "expected_tool": "list_all_customers",
+    "required_terms": [
+      "Client X",
+      "Globex"
+    ]
+  },
+  {
+    "name": "customer profile",
+    "query": "Show the profile for Globex Ltd",
+    "role": "sales_user",
+    "expected_tool": "customer_profile",
+    "required_terms": [
+      "Globex"
+    ]
+  },
+  {
+    "name": "open issues",
+    "query": "What open issues does Client X have?",
+    "role": "support_user",
+    "expected_tool": "customer_open_issues",
+    "required_terms": [
+      "issue"
+    ]
+  },
+  {
+    "name": "customer escalation skill",
+    "query": "Should Client X be escalated? Give me an escalation summary.",
+    "role": "sales_user",
+    "expected_tool": "customer_escalation",
+    "required_terms": [
+      "escalat"
+    ]
+  }
+]

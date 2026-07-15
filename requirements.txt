@@ -11,6 +11,10 @@ redis
 python-jose[cryptography]
 langgraph
 langchain-openai
+langchain-core
 openai
 mcp
 pytest
+requests
+mcp>=1.27,<2
+langchain-mcp-adapters
